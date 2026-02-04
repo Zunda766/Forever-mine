@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Forever and a Day ❤️ | For Christabel</title>
+  <style>
+    /* Base layout & visual styles (kept from previous file, cleaned for additions) */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#ff758c 0%,#ff7eb3 100%);color:#fff;text-align:center;min-height:100vh;overflow-x:hidden;padding:20px}
+    .page{display:none;min-height:90vh;align-items:center;justify-content:center;padding:20px;animation:fadeIn 1s ease}
+    .page.active{display:flex}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .card{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:25px;padding:40px 30px;max-width:800px;width:100%;box-shadow:0 15px 35px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);margin:0 auto}
+    h1{font-size:3.2rem;margin-bottom:25px;color:#fff;text-shadow:2px 2px 4px rgba(0,0,0,.3);letter-spacing:1px}
+    h2{font-size:2.5rem;margin-bottom:20px;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.2)}
+    p{font-size:1.3rem;line-height:1.8;margin-bottom:30px;color:rgba(255,255,255,.95);max-width:700px;margin-left:auto;margin-right:auto}
+    .typed-text{min-height:200px;white-space:pre-line;font-size:1.2rem;line-height:1.8;padding:20px;background:rgba(255,255,255,.1);border-radius:15px;margin:25px 0}
+    .button-group{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:30px;transition:all .8s ease}
+    .btn{padding:16px 35px;font-size:1.2rem;border-radius:50px;border:none;cursor:pointer;transition:all .3s ease;font-weight:600;min-width:180px;letter-spacing:.5px;position:relative;overflow:hidden}
+    .btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.2);transform:translate(-50%,-50%);transition:width .6s,height .6s}
+    .btn:hover::after{width:300px;height:300px}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+    .btn-primary{background:#fff;color:#ff4f7a}
+    .btn-secondary{background:#ff4f7a;color:#fff}
+    .btn-danger{background:#ff3366;color:#fff}
+    .photo-container{width:100%;max-width:600px;height:400px;margin:30px auto;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);position:relative}
+    #slideshow{width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+    .photo-counter{position:absolute;bottom:15px;right:15px;background:rgba(0,0,0,.6);color:#fff;padding:5px 12px;border-radius:20px;font-size:.9rem}
+    .countdown-display{font-size:4.5rem;font-weight:bold;margin:30px 0;text-shadow:3px 3px 6px rgba(0,0,0,.3);color:#fff;animation:pulse 2s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+    textarea{width:100%;max-width:600px;height:150px;padding:20px;border-radius:15px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.9);font-size:1.1rem;font-family:inherit;margin:20px 0;resize:none;color:#333}
+    textarea:focus{outline:none;border-color:#ff4f7a;box-shadow:0 0 0 3px rgba(255,79,122,.2)}
+    .heart{position:fixed;color:rgba(255,255,255,.7);font-size:24px;z-index:-1;pointer-events:none;animation:float 6s linear infinite}
+    @keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:1}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
+    .celebration-confetti{position:fixed;font-size:24px;z-index:999;pointer-events:none;animation:celebrate 5s ease-out forwards}
+    @keyframes celebrate{0%{transform:translateY(100vh) rotate(0deg) scale(0);opacity:1}20%{transform:translateY(70vh) rotate(180deg) scale(1);opacity:1}50%{transform:translateY(40vh) rotate(360deg) scale(1.2);opacity:.9}80%{transform:translateY(10vh) rotate(540deg) scale(.8);opacity:.6}100%{transform:translateY(-100px) rotate(720deg) scale(0);opacity:0}}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center}
+    .modal{background:#fff;border-radius:20px;padding:30px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+    .music-control{position:fixed;top:20px;right:20px;width:50px;height:50px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1000;backdrop-filter:blur(10px);transition:all .3s ease}
+    .music-control:hover{background:rgba(255,255,255,.3);transform:scale(1.1)}
+    .music-icon{font-size:20px;color:#fff}
+    .song-title{position:fixed;top:80px;right:20px;background:rgba(0,0,0,.6);color:#fff;padding:5px 10px;border-radius:10px;font-size:.8rem;backdrop-filter:blur(5px);display:none}
+    .music-control:hover + .song-title{display:block}
+    .lang-select{position:fixed;top:20px;left:20px;background:rgba(0,0,0,.35);padding:6px;border-radius:12px;z-index:1000}
+    .lang-select select{background:transparent;color:#fff;border:none;padding:6px;font-weight:600}
+    /* Proposal ring overlay & animation */
+    .ring-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:2000;pointer-events:none}
+    .ring-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);opacity:0;transition:opacity .5s;pointer-events:none}
+    .ring-container{position:relative;transform:scale(0);opacity:0;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .4s}
+    .ring{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#fff,#ffe6f0);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(255,79,122,.15);transform-origin:center;position:relative}
+    .diamond{position:absolute;top:-28px;width:72px;height:72px;fill:#e9f3ff;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
+    .ring-glow{position:absolute;inset:-18px;border-radius:50%;box-shadow:0 0 40px rgba(255,79,122,.25);opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}
+    .ring-text{margin-top:18px;color:#ff4f7a;font-weight:700;font-size:1.15rem;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+    .hidden{display:none!important}
+    .show-backdrop{opacity:1}
+    .pop{transform:scale(1.08);opacity:1}
+    .settle{transform:scale(1)}
+    /* sparkle */
+    .sparkle{position:absolute;width:10px;height:10px;border-radius:50%;background:linear-gradient(45deg,#fff,#ffd7e6);opacity:0;transform:translateY(0);animation:spark 1s linear forwards}
+    @keyframes spark{0%{opacity:1;transform:translateY(0) scale(.4)}100%{opacity:0;transform:translateY(-180px) scale(1.2)}}
+    /* responsive */
+    @media (max-width:768px){h1{font-size:2.5rem}h2{font-size:2rem}.countdown-display{font-size:3.5rem}.card{padding:30px 20px}.photo-container{height:300px}.typed-text{min-height:150px;font-size:1.1rem}.music-control{top:10px;right:10px;width:45px;height:45px}.song-title{top:65px;right:10px;font-size:.7rem}}
+    @media (max-width:480px){h1{font-size:2rem}h2{font-size:1.7rem}p{font-size:1.1rem}.countdown-display{font-size:2.8rem}.button-group{flex-direction:column;align-items:center}.btn{width:100%;max-width:280px}}
+    /* reduced motion */
+    @media (prefers-reduced-motion:reduce){.page,.celebration-confetti,.heart,#slideshow,.ring-container{animation:none;transition:none}}
+  </style>
+</head>
+<body>
+  <!-- In-page audio (replace 'assets/lost_without_you.mp3' with your hosted MP3) -->
+  <audio id="bgAudio" src="assets/lost_without_you.mp3" loop preload="auto"></audio>
+  <!-- Optional ring flourish sound (played at reveal) -->
+  <audio id="ringSound" src="assets/ring-flourish.mp3" preload="auto"></audio>
+
+  <!-- Language selector -->
+  <div class="lang-select" aria-hidden="false">
+    <label for="lang" class="sr-only" style="display:none">Language</label>
+    <select id="lang" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+
+  <!-- Music control -->
+  <button class="music-control" id="musicControl" aria-pressed="false" aria-label="Play or pause music">
+    <span class="music-icon" id="musicIcon">▶️</span>
+  </button>
+  <div class="song-title" id="songTitle">"Lost Without You" - Robin Thicke</div>
+
+  <!-- Pages -->
+  <main>
+    <section class="page active" id="page1" role="region" aria-labelledby="introTitle">
+      <div class="card">
+        <h1 id="introTitle" data-i18n="introTitle">My Love ❤️</h1>
+        <p data-i18n="introText">I created this just for you... because every moment with you is special 😌</p>
+        <div class="button-group">
+          <button class="btn btn-primary" id="startBtn" data-i18n="beginBtn">Begin Our Journey 💕</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page2" role="region" aria-labelledby="letterTitle">
+      <div class="card">
+        <h2 id="letterTitle" data-i18n="letterTitle">To My Everything 💌</h2>
+        <div id="typedText" class="typed-text" aria-live="polite"></div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="toPage3" data-i18n="continueBtn">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page3" role="region" aria-labelledby="countTitle">
+      <div class="card">
+        <h2 id="countTitle" data-i18n="countTitle">Counting Every Moment ⏳</h2>
+        <div id="countdown" class="countdown-display" aria-live="polite">Loading...</div>
+        <p id="countLabel" data-i18n="countLabel">Until our next special day</p>
+        <div class="button-group">
+          <button class="btn btn-primary" id="toPage4" data-i18n="memoriesBtn">Our Memories 📸</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page4" role="region" aria-labelledby="photosTitle">
+      <div class="card">
+        <h2 id="photosTitle" data-i18n="photosTitle">Our Beautiful Journey ❤️</h2>
+        <div class="photo-container" aria-hidden="false">
+          <img id="slideshow" src="" alt="Our special memories" />
+          <div class="photo-counter" id="photoCounter">1 / 5</div>
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="toPage5" data-i18n="nextQuestionBtn">Next Question 💘</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page5" role="region" aria-labelledby="askTitle">
+      <div class="card">
+        <h2 id="askTitle" data-i18n="askTitle">The Most Important Question 💘</h2>
+        <p data-i18n="askText">Will you be my Valentine, my love?</p>
+        <div class="button-group" id="valentineButtons" role="group" aria-label="Valentine response">
+          <button id="yesBtn" class="btn btn-primary" data-i18n="yesBtn">YES! 💕 Forever</button>
+          <button id="noBtn" class="btn btn-danger" data-i18n="noBtn">Maybe Later 😅</button>
+        </div>
+        <div id="responseMessage" style="margin-top:25px;font-size:1.4rem;min-height:60px" aria-live="polite"></div>
+        <div class="button-group" id="nextButtons" style="display:none">
+          <button class="btn btn-secondary" id="toPage6" data-i18n="leaveMessageBtn">Leave Me a Message 💬</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page6" role="region" aria-labelledby="messageTitle">
+      <div class="card">
+        <h2 id="messageTitle" data-i18n="messageTitle">Write to My Heart 💬</h2>
+        <textarea id="messageBox" placeholder="" aria-label="Type your message" data-i18n-placeholder="messagePlaceholder"></textarea>
+        <div class="button-group">
+          <button class="btn btn-primary" id="saveMessageBtn" data-i18n="saveBtn">Save in My Heart 💌</button>
+        </div>
+        <div id="savedMessage" style="margin-top:20px;font-size:1.2rem;min-height:40px" aria-live="polite"></div>
+        <div class="button-group">
+          <button class="btn btn-secondary" id="toPage7" data-i18n="finalSurpriseBtn">Final Surprise 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page7" role="region" aria-labelledby="finalTitle">
+      <div class="card">
+        <h2 id="finalTitle" data-i18n="finalTitle">You're My Forever ❤️</h2>
+        <p data-i18n="finalText">You're not just my Valentine for today. You're my forever.</p>
+        <div class="button-group">
+          <button class="btn btn-primary" id="openSecretBtn" data-i18n="openSecretBtn">Open Secret Page 🔒</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="proposalPage" role="region" aria-labelledby="proposalTitle">
+      <div class="card">
+        <h2 id="proposalTitle" data-i18n="proposalTitle">My Dearest Christabel 💍</h2>
+        <p id="proposalText" style="font-size:1.4rem;line-height:1.9;opacity:0;transition:opacity .8s" data-i18n="proposalText">
+          This isn't just a website...<br><br>
+          It's a promise from my heart to yours.<br><br>
+          One day, when the time is right,<br>
+          I want to ask you to be my wife.<br><br>
+          You're my today, my tomorrow,<br>
+          and all my forever.<br><br>
+          — With all my love,<br>
+          <strong style="color:#ff4f7a;font-size:1.5rem">Zunda May-son Chilundika</strong> ❤️
+        </p>
+        <div class="button-group">
+          <button class="btn btn-secondary" id="startOverBtn" data-i18n="startOverBtn">Start Over 🔄</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Password modal -->
+  <div class="modal-overlay" id="passwordModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 data-i18n="modalTitle">Our Secret 💍</h3>
+      <p data-i18n="modalText">Enter the date that started it all ❤️</p>
+      <input type="password" id="passwordInput" placeholder="DD/MM/YYYY" maxlength="10" aria-label="Secret date (DD/MM/YYYY)" />
+      <div class="button-group">
+        <button class="btn btn-primary" id="unlockBtn" data-i18n="unlockBtn">Unlock Our Future 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ring overlay for animated reveal -->
+  <div id="ringOverlay" class="ring-overlay hidden" aria-hidden="true">
+    <div class="ring-backdrop" id="ringBackdrop"></div>
+    <div class="ring-container" id="ringContainer" aria-hidden="true">
+      <div class="ring" id="ringElement" role="img" aria-label="Engagement ring">
+        <!-- Diamond SVG -->
+        <svg class="diamond" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <path d="M32 6 L40 18 L58 20 L44 32 L48 50 L32 40 L16 50 L20 32 L6 20 L24 18 Z" fill="#ffffff"/>
+        </svg>
+        <div class="ring-glow" id="ringGlow"></div>
+      </div>
+      <div class="ring-text" id="ringText" data-i18n="ringText">Will you marry me?</div>
+    </div>
+  </div>
+
+  <script>
+    /* ------------------ Translations ------------------ */
+    const translations = {
+      en: {
+        introTitle: "My Love ❤️",
+        introText: "I created this just for you... because every moment with you is special 😌",
+        beginBtn: "Begin Our Journey 💕",
+        letterTitle: "To My Everything 💌",
+        continueBtn: "Continue →",
+        countTitle: "Counting Every Moment ⏳",
+        countLabel: "Until our next special day",
+        memoriesBtn: "Our Memories 📸",
+        photosTitle: "Our Beautiful Journey ❤️",
+        nextQuestionBtn: "Next Question 💘",
+        askTitle: "The Most Important Question 💘",
+        askText: "Will you be my Valentine, my love?",
+        yesBtn: "YES! 💕 Forever",
+        noBtn: "Maybe Later 😅",
+        leaveMessageBtn: "Leave Me a Message 💬",
+        messageTitle: "Write to My Heart 💬",
+        messagePlaceholder: "Type your sweet message here, my love...",
+        saveBtn: "Save in My Heart 💌",
+        finalSurpriseBtn: "Final Surprise 🎁",
+        finalTitle: "You're My Forever ❤️",
+        finalText: "You're not just my Valentine for today. You're my forever.",
+        openSecretBtn: "Open Secret Page 🔒",
+        modalTitle: "Our Secret 💍",
+        modalText: "Enter the date that started it all ❤️",
+        unlockBtn: "Unlock Our Future 💖",
+        proposalTitle: "My Dearest Christabel 💍",
+        proposalText: `This isn't just a website...
+
+It's a promise from my heart to yours.
+
+One day, when the time is right,
+I want to ask you to be my wife.
+
+You're my today, my tomorrow,
+and all my forever.
+
+— With all my love,
+Zunda May-son Chilundika ❤️`,
+        startOverBtn: "Start Over 🔄",
+        ringText: "Will you marry me?",
+        songTitle: `"Lost Without You" - Robin Thicke`,
+        loveMessage: `My dearest Christabel,
+
+As Robin Thicke sings in "Lost Without You" - I'm truly lost without you. 
+You are my everything, my reason for being, my complete happiness. ❤️
+
+I don't wanna be, I don't wanna be lost without you...
+Because with you, I've found myself. With you, I've found true love.
+With you, I've found a home in your heart.
+
+You have this incredible way of turning ordinary days 
+into extraordinary memories. When I'm with you, 
+everything feels right in the world.
+
+You're not just my girlfriend - you're my best friend, 
+my confidante, my peace in the chaos, and my joy 
+in the quiet moments.
+
+With you, I've learned what true love really means. 
+It's in the way you smile, the way you care, 
+and the way you make me want to be a better man 
+every single day.
+
+No matter what life brings us, I want to face it all 
+with you by my side. Through the sunshine and the storms, 
+the laughter and the tears.
+
+I choose you. Today, tomorrow, and for all the days after that. ❤️
+
+Just like the song says...
+"Baby, I'm lost without you"
+
+Forever yours,
+Zunda`
+      },
+      es: {
+        introTitle: "Mi Amor ❤️",
+        introText: "Creé esto solo para ti... porque cada momento contigo es especial 😌",
+        beginBtn: "Empecemos Nuestro Viaje 💕",
+        letterTitle: "Para Mi Todo 💌",
+        continueBtn: "Continuar →",
+        countTitle: "Contando Cada Momento ⏳",
+        countLabel: "Hasta nuestro próximo día especial",
+        memoriesBtn: "Nuestros Recuerdos 📸",
+        photosTitle: "Nuestro Hermoso Viaje ❤️",
+        nextQuestionBtn: "Siguiente Pregunta 💘",
+        askTitle: "La Pregunta Más Importante 💘",
+        askText: "¿Serás mi Valentín, mi amor?",
+        yesBtn: "¡SÍ! 💕 Por siempre",
+        noBtn: "Tal vez más tarde 😅",
+        leaveMessageBtn: "Déjame un Mensaje 💬",
+        messageTitle: "Escribe a Mi Corazón 💬",
+        messagePlaceholder: "Escribe tu dulce mensaje aquí, mi amor...",
+        saveBtn: "Guardar en Mi Corazón 💌",
+        finalSurpriseBtn: "Sorpresa Final 🎁",
+        finalTitle: "Eres Mi Para Siempre ❤️",
+        finalText: "No eres solo mi Valentín por hoy. Eres mi para siempre.",
+        openSecretBtn: "Abrir Página Secreta 🔒",
+        modalTitle: "Nuestro Secreto 💍",
+        modalText: "Introduce la fecha que lo empezó todo ❤️",
+        unlockBtn: "Desbloquea Nuestro Futuro 💖",
+        proposalTitle: "Mi Querida Christabel 💍",
+        proposalText: `Esto no es solo una página web...
+
+Es una promesa de mi corazón al tuyo.
+
+Un día, cuando el momento sea el correcto,
+quiero pedirte que seas mi esposa.
+
+Eres mi hoy, mi mañana,
+y todo mi para siempre.
+
+— Con todo mi amor,
+Zunda May-son Chilundika ❤️`,
+        startOverBtn: "Empezar de Nuevo 🔄",
+        ringText: "¿Te casarás conmigo?",
+        songTitle: `"Lost Without You" - Robin Thicke`,
+        loveMessage: `Mi querida Christabel,
+
+Como canta Robin Thicke en "Lost Without You" - realmente estoy perdido sin ti.
+Eres mi todo, mi razón de ser, mi felicidad completa. ❤️
+
+No quiero estar, no quiero estar perdido sin ti...
+Porque contigo, me encontré. Contigo encontré el amor verdadero.
+Contigo encontré un hogar en tu corazón.
+
+Tienes esta increíble manera de convertir días ordinarios
+en recuerdos extraordinarios. Cuando estoy contigo,
+todo se siente bien en el mundo.
+
+No eres solo mi novia - eres mi mejor amiga,
+mi confidente, mi paz en el caos y mi alegría
+en los momentos tranquilos.
+
+Contigo, aprendí lo que realmente significa el amor.
+Está en la forma en que sonríes, en la forma en que cuidas,
+y en la forma en que me haces querer ser un mejor hombre
+cada día.
+
+No importa lo que la vida nos traiga, quiero enfrentarlo todo
+contigo a mi lado. Bajo el sol y las tormentas,
+la risa y las lágrimas.
+
+Te elijo. Hoy, mañana y por todos los días después de eso. ❤️
+
+Como dice la canción...
+"Baby, I'm lost without you"
+
+Por siempre tuyo,
+Zunda`
+      },
+      fr: {
+        introTitle: "Mon Amour ❤️",
+        introText: "J'ai créé ceci juste pour toi... car chaque moment avec toi est spécial 😌",
+        beginBtn: "Commence Notre Voyage 💕",
+        letterTitle: "À Mon Tout 💌",
+        continueBtn: "Continuer →",
+        countTitle: "Compter Chaque Instant ⏳",
+        countLabel: "Jusqu'à notre prochain jour spécial",
+        memoriesBtn: "Nos Souvenirs 📸",
+        photosTitle: "Notre Beau Voyage ❤️",
+        nextQuestionBtn: "Prochaine Question 💘",
+        askTitle: "La Question la Plus Importante 💘",
+        askText: "Veux-tu être ma Valentine, mon amour ?",
+        yesBtn: "OUI! 💕 Pour toujours",
+        noBtn: "Peut-être plus tard 😅",
+        leaveMessageBtn: "Laisse-moi un Message 💬",
+        messageTitle: "Écris à Mon Coeur 💬",
+        messagePlaceholder: "Tape ton doux message ici, mon amour...",
+        saveBtn: "Sauvegarder dans Mon Coeur 💌",
+        finalSurpriseBtn: "Surprise Finale 🎁",
+        finalTitle: "Tu Es Mon Pour Toujours ❤️",
+        finalText: "Tu n'es pas seulement ma Valentine pour aujourd'hui. Tu es mon pour toujours.",
+        openSecretBtn: "Ouvrir la Page Secrète 🔒",
+        modalTitle: "Notre Secret 💍",
+        modalText: "Saisis la date qui a tout commencé ❤️",
+        unlockBtn: "Déverrouille Notre Avenir 💖",
+        proposalTitle: "Ma Très Chère Christabel 💍",
+        proposalText: `Ce n'est pas qu'un site web...
+
+C'est une promesse de mon cœur au tien.
+
+Un jour, quand le moment sera bon,
+je veux te demander d'être ma femme.
+
+Tu es mon aujourd'hui, mon demain,
+et tout mon pour toujours.
+
+— Avec tout mon amour,
+Zunda May-son Chilundika ❤️`,
+        startOverBtn: "Recommencer 🔄",
+        ringText: "Veux-tu m'épouser ?",
+        songTitle: `"Lost Without You" - Robin Thicke`,
+        loveMessage: `Ma chère Christabel,
+
+Comme le chante Robin Thicke dans "Lost Without You" - je suis vraiment perdu sans toi.
+Tu es tout pour moi, ma raison d'être, mon bonheur complet. ❤️
+
+Je ne veux pas être, je ne veux pas être perdu sans toi...
+Parce qu'avec toi, je me suis trouvé. Avec toi, j'ai trouvé le vrai amour.
+Avec toi, j'ai trouvé un foyer dans ton cœur.
+
+Tu as cette incroyable façon de transformer des jours ordinaires
+en souvenirs extraordinaires. Quand je suis avec toi,
+tout semble bien dans le monde.
+
+Tu n'es pas seulement ma petite amie - tu es ma meilleure amie,
+ma confidente, ma paix dans le chaos, et ma joie
+dans les moments calmes.
+
+Avec toi, j'ai appris ce que signifie vraiment l'amour.
+C'est dans la façon dont tu souris, la façon dont tu prends soin,
+et la façon dont tu me rends meilleur chaque jour.
+
+Quoi qu'il arrive, je veux tout affronter
+avec toi à mes côtés. Sous le soleil et les tempêtes,
+dans les rires et les larmes.
+
+Je te choisis. Aujourd'hui, demain, et pour tous les jours à venir. ❤️
+
+Comme le dit la chanson...
+"Baby, I'm lost without you"
+
+À toi pour toujours,
+Zunda`
+      }
+    };
+
+    /* ------------------ State ------------------ */
+    let currentLang = 'en';
+    let typingIndex = 0;
+    let photoIndex = 0;
+    let slideshowTimer = null;
+    let isMusicPlaying = false;
+    let valentineAccepted = false;
+
+    const specialDate = '20/09/2021'; // password for proposal modal or change as desired
+    const photoUrls = [
+      'https://www.dropbox.com/scl/fi/afd5qwdkal1by1teak3rm/IMG_9956.jpeg?rlkey=yynhyvyvihgve2r5pntgfzfml&st=xa4eb0tr&raw=1',
+      'https://www.dropbox.com/scl/fi/kyxhq5bg8d44595a7dy4j/03577947-84a8-46c3-9875-0e4945addc26.jpeg?rlkey=sgzjwhbmzow7mmq1v2p8ctmzk&st=6i0nfhf7&raw=1',
+      'https://www.dropbox.com/scl/fi/w3j9dz5tgq53buz2vu50y/bc515b61-8cc4-47d3-86f3-e3d347084483.jpeg?rlkey=nzmmcxwe346trf3ziyb6ribxq&st=wvret2y0&raw=1',
+      'https://www.dropbox.com/scl/fi/um2q3lc9nsuo9v4pgmpmu/f603936d-b09c-4e6a-99e4-fd9690aca496.jpeg?rlkey=m3zra9pyuracm996dswjrjbn7&st=vuzp155i&raw=1',
+      'https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+    ];
+
+    /* ------------------ Helpers: Localization ------------------ */
+    function applyTranslations() {
+      const keys = document.querySelectorAll('[data-i18n]');
+      keys.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang] && translations[currentLang][key] !== undefined) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+      // placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang] && translations[currentLang][key] !== undefined) {
+          el.setAttribute('placeholder', translations[currentLang][key]);
+        }
+      });
+      // song title
+      document.getElementById('songTitle').textContent = translations[currentLang].songTitle || translations.en.songTitle;
+    }
+
+    document.getElementById('lang').addEventListener('change', (e) => {
+      currentLang = e.target.value;
+      applyTranslations();
+      // re-run typing for the letter page if active
+      if (document.getElementById('page2').classList.contains('active')) startTypingEffect();
+      // update proposal text content (innerHTML because it contains line breaks)
+      const propText = document.getElementById('proposalText');
+      propText.textContent = translations[currentLang].proposalText;
+    });
+
+    /* ------------------ Music (in-page audio) ------------------ */
+    const audio = document.getElementById('bgAudio');
+    const musicControl = document.getElementById('musicControl');
+    const musicIcon = document.getElementById('musicIcon');
+
+    function updateMusicUI() {
+      if (!audio) return;
+      if (audio.paused) {
+        musicIcon.textContent = '▶️';
+        musicControl.setAttribute('aria-pressed', 'false');
+      } else {
+        musicIcon.textContent = '🎵';
+        musicControl.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    musicControl.addEventListener('click', () => {
+      // Play/pause (user gesture ensures browsers allow play)
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().catch(()=> {
+          // playback blocked; give visual cue
+          flashSongTitle('Tap to allow audio');
+        });
+      } else {
+        audio.pause();
+      }
+      updateMusicUI();
+    });
+
+    audio.addEventListener('play', ()=>{ isMusicPlaying = true; updateMusicUI(); });
+    audio.addEventListener('pause', ()=>{ isMusicPlaying = false; updateMusicUI(); });
+
+    function flashSongTitle(text, ms = 1200) {
+      const el = document.getElementById('songTitle');
+      const prev = el.textContent;
+      el.textContent = text;
+      el.style.display = 'block';
+      setTimeout(()=> el.textContent = prev, ms);
+    }
+
+    /* ------------------ Navigation & core functions ------------------ */
+    function goToPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const page = document.getElementById(pageId);
+      if (page) page.classList.add('active');
+      window.scrollTo(0,0);
+      // specific actions
+      if (pageId === 'page2') startTypingEffect();
+      if (pageId === 'page4') startSlideshow();
+      if (pageId === 'page5') resetButtonPositions();
+      if (pageId === 'proposalPage') startProposalRevealSequence();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      // start audio when user interacts (browser friendly)
+      audio.play().catch(()=>{});
+      updateMusicUI();
+      goToPage('page2');
+    });
+    document.getElementById('toPage3').addEventListener('click', ()=>goToPage('page3'));
+    document.getElementById('toPage4').addEventListener('click', ()=>goToPage('page4'));
+    document.getElementById('toPage5').addEventListener('click', ()=>goToPage('page5'));
+    document.getElementById('toPage6').addEventListener('click', ()=>goToPage('page6'));
+    document.getElementById('toPage7').addEventListener('click', ()=>goToPage('page7'));
+    document.getElementById('startOverBtn').addEventListener('click', ()=>goToPage('page1'));
+
+    /* ------------------ Typing effect ------------------ */
+    function startTypingEffect() {
+      const el = document.getElementById('typedText');
+      const message = translations[currentLang].loveMessage || translations.en.loveMessage;
+      el.textContent = '';
+      typingIndex = 0;
+      function typeChar() {
+        if (typingIndex < message.length) {
+          const ch = message.charAt(typingIndex);
+          el.textContent += ch;
+          typingIndex++;
+          const speed = ch === '\n' ? 120 : (Math.random() * 20 + 25);
+          setTimeout(typeChar, speed);
+        }
+      }
+      typeChar();
+    }
+
+    /* ------------------ Countdown ------------------ */
+    function nextOccurrenceOf(dateString) {
+      const [d,m] = dateString.split('/').map(Number);
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, m-1, d, 0,0,0,0);
+      if (target <= now) target = new Date(year+1, m-1, d, 0,0,0,0);
+      return target;
+    }
+
+    function updateCountdown() {
+      const target = nextOccurrenceOf(specialDate);
+      const now = new Date();
+      const diff = target - now;
+      const days = Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+      document.getElementById('countdown').textContent = `${days} Days`;
+      document.getElementById('countLabel').textContent = `Until ${target.toLocaleDateString()}`;
+      setTimeout(updateCountdown, 60000 - (now.getSeconds()*1000 + now.getMilliseconds()));
+    }
+
+    /* ------------------ Slideshow ------------------ */
+    function startSlideshow() {
+      const el = document.getElementById('slideshow');
+      const counter = document.getElementById('photoCounter');
+      if (!photoUrls.length) return;
+      if (slideshowTimer) clearInterval(slideshowTimer);
+      photoIndex = 0;
+      el.style.opacity = '0';
+      setTimeout(()=>{ el.src = photoUrls[0]; el.style.opacity = '1'; counter.textContent = `1 / ${photoUrls.length}`; }, 300);
+      slideshowTimer = setInterval(()=>{
+        if (!document.getElementById('page4').classList.contains('active')) { clearInterval(slideshowTimer); slideshowTimer = null; return; }
+        photoIndex = (photoIndex + 1) % photoUrls.length;
+        el.style.opacity = '0';
+        setTimeout(()=>{ el.src = photoUrls[photoIndex]; el.style.opacity = '1'; counter.textContent = `${photoIndex+1} / ${photoUrls.length}`; }, 500);
+      }, 5000);
+      el.onerror = function(){ el.src = photoUrls[(photoIndex+1)%photoUrls.length]; };
+    }
+
+    /* ------------------ Dodge button ------------------ */
+    const noBtn = document.getElementById('noBtn');
+    function dodgeButton() {
+      if (valentineAccepted) return;
+      const button = noBtn;
+      const maxX = Math.max(20, window.innerWidth - button.offsetWidth - 20);
+      const maxY = Math.max(20, window.innerHeight - button.offsetHeight - 20);
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+      button.style.position = 'fixed';
+      button.style.left = `${randomX}px`;
+      button.style.top = `${randomY}px`;
+      button.style.transition = 'all .4s ease';
+      button.style.zIndex = '100';
+      const texts = [translations[currentLang].noBtn || 'No', 'Try Again 😜', 'Not Today 😏', 'Catch Me! 🏃‍♂️'];
+      button.textContent = texts[Math.floor(Math.random()*texts.length)];
+    }
+    noBtn.addEventListener('mouseover', dodgeButton);
+    noBtn.addEventListener('touchstart', dodgeButton, {passive:true});
+    function resetButtonPositions() {
+      noBtn.style.position = '';
+      noBtn.style.left = '';
+      noBtn.style.top = '';
+      noBtn.textContent = translations[currentLang].noBtn || 'Maybe Later 😅';
+    }
+
+    /* ------------------ Accept valentine ------------------ */
+    document.getElementById('yesBtn').addEventListener('click', acceptValentine);
+    function acceptValentine(){
+      if (valentineAccepted) return;
+      valentineAccepted = true;
+      const response = document.getElementById('responseMessage');
+      response.innerHTML = `<span style="color:#ffeb3b;font-size:1.6rem;text-shadow:0 2px 4px rgba(0,0,0,.5)">
+        YAYYYY! 😍💕<br>"I'm found with you!"<br>You've made me the happiest person alive! 🎉
+      </span>`;
+      startExtendedConfetti();
+      setTimeout(hideValentineButtons, 1000);
+      setTimeout(()=> document.getElementById('nextButtons').style.display='flex', 2000);
+      // gentle audio bump
+      try{
+        const vol = Math.min(1, audio.volume + 0.15);
+        audio.volume = vol;
+        setTimeout(()=> audio.volume = Math.max(0, vol - 0.15), 4000);
+      }catch(e){}
+      document.getElementById('songTitle').textContent = "She Said YES! 🎉";
+      setTimeout(()=> document.getElementById('songTitle').textContent = translations[currentLang].songTitle || translations.en.songTitle, 3000);
+    }
+    function hideValentineButtons(){
+      const group = document.getElementById('valentineButtons');
+      group.classList.add('hiding');
+      setTimeout(()=>{ group.style.display = 'none'; }, 900);
+    }
+
+    /* ------------------ Confetti/hearts ------------------ */
+    function startExtendedConfetti(){
+      const heartEmojis = ['❤️','💕','💖','💗','💘','💙','💚','💛','💜','🎉','✨','🌟'];
+      const colors = ['#ff4f7a','#ff6b9d','#ff87b3','#ffa3c7','#ff3366','#ff6699','#ff99bb','#ffccdd','#ffeb3b','#4caf50','#2196f3','#9c27b0'];
+      let count = 0;
+      const interval = setInterval(()=> {
+        if (count++ > 30) { clearInterval(interval); return; }
+        for (let i=0;i<6;i++){
+          setTimeout(()=> {
+            const d = document.createElement('div');
+            d.className = 'celebration-confetti';
+            d.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+            d.style.left = `${Math.random()*100}vw`;
+            d.style.top = `${Math.random()*20 + 80}vh`;
+            d.style.fontSize = `${Math.random()*25 + 20}px`;
+            d.style.color = colors[Math.floor(Math.random()*colors.length)];
+            document.body.appendChild(d);
+            setTimeout(()=> d.remove(), 5000);
+          }, i*35);
+        }
+      }, 140);
+    }
+
+    /* ------------------ Messages saved ------------------ */
+    function saveMessage(){
+      const message = document.getElementById('messageBox').value.trim();
+      const savedEl = document.getElementById('savedMessage');
+      if (message) {
+        localStorage.setItem('valentineMessage', message);
+        localStorage.setItem('valentineMessageTime', new Date().toLocaleString());
+        savedEl.innerHTML = `💌 ${translations[currentLang].saveConfirmation || 'Message saved forever in my heart!'}`;
+        savedEl.style.color = "#4caf50";
+        try{ audio.volume = Math.min(1, audio.volume + 0.08); setTimeout(()=> audio.volume = Math.max(0, audio.volume - 0.08), 900); }catch(e){}
+      } else {
+        savedEl.innerHTML = translations[currentLang].emptyMessageWarning || 'Please write something sweet first 😊';
+        savedEl.style.color = "#ff6b6b";
+      }
+    }
+    document.getElementById('saveMessageBtn').addEventListener('click', saveMessage);
+
+    function loadSavedMessage(){
+      const saved = localStorage.getItem('valentineMessage');
+      const time = localStorage.getItem('valentineMessageTime');
+      if (saved) {
+        const disp = saved.length > 60 ? saved.substring(0,60) + '...' : saved;
+        document.getElementById('savedMessage').innerHTML = `Last message: "${disp}"<br><small>Saved on ${time || 'previously'}</small>`;
+      }
+    }
+
+    /* ------------------ Secret modal & proposal reveal ------------------ */
+    const passwordModal = document.getElementById('passwordModal');
+    const passwordInput = document.getElementById('passwordInput');
+    document.getElementById('openSecretBtn').addEventListener('click', ()=> {
+      passwordModal.style.display = 'flex';
+      passwordModal.setAttribute('aria-hidden','false');
+      passwordInput.focus();
+    });
+    document.getElementById('unlockBtn').addEventListener('click', checkPassword);
+    passwordModal.addEventListener('click',(e)=>{ if (e.target === passwordModal) closeModal(); });
+    window.addEventListener('keydown',(e)=>{ if (e.key==='Escape'){ if (passwordModal.style.display==='flex') closeModal(); }});
+    passwordInput.addEventListener('keypress',(e)=>{ if (e.key==='Enter') checkPassword(); });
+
+    function closeModal(){ passwordModal.style.display = 'none'; passwordModal.setAttribute('aria-hidden','true'); }
+
+    function checkPassword(){
+      const input = passwordInput.value.trim();
+      if (input === specialDate){
+        closeModal();
+        passwordInput.value = '';
+        goToPage('proposalPage');
+        // start animated reveal (triggered by page nav as well)
+      } else {
+        alert(translations[currentLang].tryAgainHint || "Almost there! Try again. Hint: DD/MM/YYYY");
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    /* Proposal reveal sequence (animated ring + text reveal) */
+    function startProposalRevealSequence(){
+      // Respect reduced-motion
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const overlay = document.getElementById('ringOverlay');
+      const backdrop = document.getElementById('ringBackdrop');
+      const container = document.getElementById('ringContainer');
+      const ring = document.getElementById('ringElement');
+      const glow = document.getElementById('ringGlow');
+      const ringText = document.getElementById('ringText');
+      const proposalText = document.getElementById('proposalText');
+      const ringSound = document.getElementById('ringSound');
+
+      overlay.classList.remove('hidden');
+      overlay.setAttribute('aria-hidden','false');
+      // initial state
+      backdrop.classList.remove('show-backdrop');
+      container.classList.remove('pop','settle');
+      ringText.textContent = translations[currentLang].ringText || translations.en.ringText;
+      proposalText.style.opacity = '0';
+
+      // sequence timings (adjustable)
+      const t0 = 350;   // show backdrop
+      const t1 = 650;   // pop ring
+      const t2 = 1400;  // settle
+      const t3 = 1900;  // show text
+      const t4 = 2200;  // confetti + sparkle
+
+      if (prefersReduced) {
+        // If reduced motion, simply show everything statically
+        backdrop.classList.add('show-backdrop');
+        container.classList.add('settle');
+        ringText.style.opacity = '1';
+        proposalText.style.opacity = '1';
+        setTimeout(()=> { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden','true'); }, 3500);
+        try{ ringSound.play().catch(()=>{}); }catch(e){}
+        return;
+      }
+
+      setTimeout(()=> { backdrop.classList.add('show-backdrop'); }, t0);
+      setTimeout(()=> {
+        container.classList.add('pop');
+        container.setAttribute('aria-hidden','false');
+        try{ ringSound.currentTime = 0; ringSound.play().catch(()=>{}); }catch(e){}
+      }, t1);
+      setTimeout(()=> {
+        container.classList.remove('pop');
+        container.classList.add('settle');
+        glow.style.opacity = '1';
+        glow.style.transform = 'scale(1)';
+      }, t2);
+      setTimeout(()=> {
+        ringText.style.opacity = '1';
+        ringText.style.transform = 'translateY(0)';
+      }, t3);
+      setTimeout(()=> {
+        proposalText.style.opacity = '1';
+        // small confetti
+        for (let i=0;i<12;i++){
+          setTimeout(()=> {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.left = `${50 + (Math.random()*60 - 30)}%`;
+            s.style.top = `${50 + (Math.random()*40 - 20)}%`;
+            s.style.background = ['#fff','#ffd7e6','#ff9ab3'][Math.floor(Math.random()*3)];
+            document.body.appendChild(s);
+            setTimeout(()=> s.remove(), 1400);
+          }, i*60);
+        }
+      }, t4);
+
+      // hide overlay after a while
+      setTimeout(()=> { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden','true'); }, 5500);
+    }
+
+    /* ------------------ Init ------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      // apply default translations
+      applyTranslations();
+      // load saved messages
+      loadSavedMessage();
+      // preload slideshow first image
+      const slide = document.getElementById('slideshow');
+      if (photoUrls.length) { slide.src = photoUrls[0]; slide.onerror = function(){ this.src = photoUrls[photoUrls.length-1]; }; }
+      updateCountdown();
+      // ensure proposal text contains correct translation
+      document.getElementById('proposalText').textContent = translations[currentLang].proposalText;
+
+      // set message field placeholder according to language
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang][key]) el.setAttribute('placeholder', translations[currentLang][key]);
+      });
+
+      // small accessibility helpers
+      document.getElementById('yesBtn').addEventListener('keydown', (e)=>{ if (e.key==='Enter') acceptValentine(); });
+      document.getElementById('startBtn').addEventListener('keydown', (e)=>{ if (e.key==='Enter') document.getElementById('startBtn').click(); });
+    });
+
+    /* ------------------ Notes for assets (not code) ------------------
+      - Replace 'assets/lost_without_you.mp3' with your actual MP3 file path (relative or absolute).
+      - Replace 'assets/ring-flourish.mp3' with a short flourish audio for the ring reveal (optional).
+      - If you prefer no external assets, you can upload audio files to the same folder and use relative paths.
+    --------------------------------------------------------------- */
+  </script>
+</body>
+</html>
